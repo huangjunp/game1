@@ -4,7 +4,7 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; img-src data:; media-src data:; style-src 'unsafe-inline'">
-<title>突围 · 末日丧尸　V1.8.8</title>
+<title>突围 · 末日丧尸　V1.8.10</title>
 <style>*{box-sizing:border-box}body{margin:0;background:#0a1015;color:#e8eef3;font:14px/1.62 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}main{min-height:100vh;min-height:100dvh;display:flex;justify-content:center;align-items:center;gap:clamp(40px,6vw,104px);background:radial-gradient(ellipse at 38% 25%,#192630,transparent 66%)}.phone{position:relative;width:var(--pw);height:var(--ph);background:#0d161e;box-shadow:0 0 0 1px #344351,0 24px 80px #0007;overflow:hidden;border-radius:20px}#arena{display:block;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none}#loading{position:absolute;inset:0;background:#0c1219;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}#loading strong{color:#ffb652;font:italic 900 48px "PingFang SC",sans-serif}#loading span{color:#b7cddd;max-width:80%;text-align:center}aside{width:264px}h1,h2,p{margin:0}.brand{display:flex;align-items:center;gap:10px}.brand svg{color:#ffbb61}h1{font-size:29px;line-height:1.2;transform:skew(-10deg);letter-spacing:2px}.brand span{font:12px ui-monospace,monospace;color:#aac2d6;background:#1b2834;border:1px solid #32434e;padding:4px 7px;border-radius:4px}.tips{font-size:13px;color:#acbdca;line-height:1.83}.tips b{font-weight:600;color:#ecf2f7}.status{margin:24px 0 10px;color:#7cdec8;font-weight:600}.status:before{content:"";display:inline-block;width:7px;height:7px;margin-right:8px;border-radius:50%;background:currentColor}.divider{height:1px;background:#32414b;margin:22px 0}h2{font-size:18px;letter-spacing:.06em}label{display:block;font-size:13px;color:#adc0cf;margin:12px 0 5px}select,button{font:inherit;border-radius:7px;background:#16212a;color:inherit;border:1px solid #33434f;padding:9px 12px;width:100%;cursor:pointer}select{height:43px}.auto{display:flex;gap:7px;align-items:center;margin:15px 0;color:#dee6ec;cursor:pointer}.auto input{width:16px;height:16px;margin:0;accent-color:#ffbb60}button{font-weight:650;line-height:1.65}button:hover,select:hover{border-color:#829bab}button:focus-visible,select:focus-visible{outline:2px solid #ffc36a;outline-offset:3px}.primary{background:#ffba5f;color:#241c11;border-color:#ffd28c}.primary span{float:right}.primary:hover{background:#ffca85}#normal{background:transparent;margin-top:9px}.fine{font-size:12px;color:#91a4b2;margin-top:13px}#toggle,#close,[hidden]{display:none!important}@media(max-width:760px){main{background:#080d11}.phone{border-radius:0;box-shadow:none}#toggle{display:block!important;position:absolute;right:12px;top:var(--cap,14px);padding:4px 10px;font-size:12px;width:auto;background:#0e1a24bf;border-radius:20px;border-color:#b5c7d45e}aside{display:none}aside.open{display:block;position:fixed;width:min(92%,330px);max-height:95dvh;overflow:auto;border:1px solid #344553;box-shadow:0 0 0 100vmax #040c17b8;border-radius:16px;background:#101922;padding:23px}#close{display:block!important;margin-left:auto;width:32px;padding:0;font-size:18px;background:none}}@media(max-height:680px){.status{margin-top:13px}.divider{margin:12px 0}aside{max-height:95vh;overflow:auto}.brand svg{height:26px}h1{font-size:23px}.auto{margin:10px 0}label{margin-top:8px}}
 </style>
 </head>
@@ -16,9 +16,9 @@
    <button id="toggle" aria-label="切换预览选项" aria-expanded="false" aria-controls="desk">试打</button>
  </section>
  <aside id="desk">
-   <div class="brand"><svg width="31" height="36" viewBox="0 0 31 36"><path d="M1 10 16 1 30 10V17L16 9 1 18ZM4 22 16 15 27 21V28L16 22 4 29ZM11 32 16 29 21 32 16 35Z" fill="currentColor"/></svg><h1>突围</h1><span>V1.8.8</span><button id="close" aria-label="关闭选项">×</button></div>
+   <div class="brand"><svg width="31" height="36" viewBox="0 0 31 36"><path d="M1 10 16 1 30 10V17L16 9 1 18ZM4 22 16 15 27 21V28L16 22 4 29ZM11 32 16 29 21 32 16 35Z" fill="currentColor"/></svg><h1>突围</h1><span>V1.8.10</span><button id="close" aria-label="关闭选项">×</button></div>
    <p class="status" id="mode"></p>
-   <div class="tips"><b>左右拖动小队，自动开火</b><br>穿过增益门扩大队伍，击碎彩蛋选择强化。武器升到 3 级后，对尸群每 4 轮齐射触发技能。</div>
+   <div class="tips"><b>左右拖动小队，自动开火</b><br>小队缓慢后撤，看到丧尸抬手可横移躲避。收取增益门，击碎彩蛋选择强化。武器升到 3 级后，对尸群每 4 轮齐射触发技能。</div>
    <div class="divider"></div>
    <h2>关卡试打</h2>
    <label for="stage">选择街区</label><select id="stage"></select>
@@ -461,8 +461,8 @@ class Game {
             return false;
         if (!b.revive())
             return false;
-        if (free)
-            b.reviveUsed = true;
+        // Remove loss labels still floating over the squad when immunity begins.
+        this.hud.reset();
         this.resultsAt = 0;
         this.paused = false;
         this.audio.play('music');
@@ -863,10 +863,12 @@ class Game {
             }
             else {
                 p.icon('skull', 195, y + 108, 52);
-                p.text(b.tutorialRescue ? '人数不足时选择固定加人数的一侧' : b.boss ? (b.bossTime >= b.bossLimit ? '决战超时 · ' : '') + '首领剩余 ' + (0, hud_1.compact)(b.boss.hp, 9) + ' 血量' : '已前进 ' + Math.floor(b.distance) + ' 米', 195, y + 151, 16, '#ffb59d');
+                p.text(b.tutorialRescue ? '人数不足时选择固定加人数的一侧' : b.boss ? (b.bossTime >= b.bossLimit ? '决战超时 · ' : '') + '首领剩余 ' + (0, hud_1.compact)(b.boss.hp, 9) + ' 血量' : '已坚守 ' + Math.floor(b.elapsed) + ' 秒', 195, y + 151, 16, '#ffb59d');
                 p.text(this.tip, 195, y + 181, 14, '#ffe090');
             }
-            p.text('幸存 ' + (0, hud_1.compact)(b.soldiers) + ' 人      击败 ' + (0, hud_1.compact)(b.kills) + ' 个敌人', 195, y + (win ? (tight ? 233 : 274) : 215), 16);
+            const report = !win && bonus ? '复活恢复 ' + (0, hud_1.compact)(b.peakSoldiers) + ' 人  ·  无敌 ' + battle_1.reviveSeconds + ' 秒' :
+                '幸存 ' + (0, hud_1.compact)(b.soldiers) + ' 人      击败 ' + (0, hud_1.compact)(b.kills) + ' 个敌人';
+            p.text(report, 195, y + (win ? (tight ? 233 : 274) : 215), 16);
             if (bonus) {
                 const by = row - 62;
                 if (b.tutorialRescue)
@@ -10439,7 +10441,9 @@ function attackValue(value, magic) {
     // because of binary floating-point representation.
     return Math.round(total + Number.EPSILON * total * 4);
 }
-exports.pulses = 8;
+// Volleys per second at 100% attack speed. All weapon and upgrade
+// percentages still use the same scale, including the loadout preview.
+exports.pulses = 3.2;
 // Expected damage against one unarmored target. Skill hits depend on the
 // formation and are deliberately excluded from both displayed DPS values.
 function expectedDps(team, attack, rate, chance, bonus) {
@@ -10577,7 +10581,9 @@ class Ordnance {
         const skill = shot.skill;
         if (!skill || skill === 'pierce' || skill === 'pulse' || !(normal + crit))
             return;
-        const p = { id: shot.id, skill, lane: shot.lane, normal, total: normal + crit, x: origin.x, z: origin.z };
+        // Red-lane effects stay in the lane of the actual impact, even if
+        // a different column of the same salvo hit another pack.
+        const p = { id: shot.id, skill, lane: this.b.laneAt(origin.x), normal, total: normal + crit, x: origin.x, z: origin.z };
         if (skill === 'arc') {
             const path = this.visited;
             path.length = 0;
@@ -10714,11 +10720,13 @@ class Volley {
         this.z = 0;
         this.left = 0;
         this.air = false;
-        this.gateId = 0;
+        // IDs are frozen at launch. A later row in the same lane cannot
+        // collect a shot that is still in flight from the previous row.
+        this.gateIds = new Int32Array(4);
         this.visible = false;
         this.vacancy = -1;
     }
-    launch(soldiers, x, lane, at, air, gateId, vacancy = -1) {
+    launch(soldiers, x, lane, at, air, vacancy = -1) {
         this.vacancy = vacancy;
         this.shape = (0, squad_1.ranks)(soldiers, vacancy);
         this.soldiers = soldiers;
@@ -10731,19 +10739,17 @@ class Volley {
         this.airProgress = 0;
         this.skill = undefined;
         this.id = 0;
-        this.gateId = gateId;
+        this.gateIds.fill(0);
         this.left = this.shape.columns;
         this.z = 0;
         this.normal.fill(0, 0, this.left);
         this.critical.fill(0, 0, this.left);
         this.live.fill(1, 0, this.left);
         this.layer.fill(0, 0, this.left);
-        if (vacancy >= 0) {
-            const col = this.shape.positions[vacancy];
-            if (this.shape.sizes[col] === 1) {
-                this.live[col] = 0;
-                this.left--;
-            }
+        const empty = (0, squad_1.emptyColumn)(this.shape, vacancy);
+        if (empty >= 0) {
+            this.live[empty] = 0;
+            this.left--;
         }
     }
     x(col) { return (0, squad_1.columnX)(this.center, this.shape, col); }
@@ -10812,6 +10818,7 @@ exports.cameraDepth = exports.halfWidth = exports.maxVisible = exports.maxColumn
 exports.ranks = ranks;
 exports.formationCenter = formationCenter;
 exports.columnX = columnX;
+exports.emptyColumn = emptyColumn;
 // Road X runs from -1 to 1. Simulation, character placement and gun muzzles
 // all use these same column centres, including at the two edges of the road.
 exports.maxRows = 5, exports.maxColumns = 30, exports.maxVisible = exports.maxRows * exports.maxColumns;
@@ -10848,6 +10855,11 @@ function formationCenter(x, r) {
 }
 function columnX(center, r, col) {
     return center + (col - (r.columns - 1) * .5) * r.spacing;
+}
+// Only remove a ray if the captive was the last shooter on that column.
+function emptyColumn(r, vacancy) {
+    const col = r.positions[vacancy];
+    return vacancy >= 0 && r.sizes[col] === 1 ? col : -1;
 }
 
 },
@@ -11550,12 +11562,13 @@ exports.RewardStats = RewardStats;
 "js/battle":function(module,exports,require,requestAnimationFrame){
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.Battle = exports.bossApproachTime = exports.rowSeconds = exports.pulses = void 0;
+exports.Battle = exports.reviveSeconds = exports.bossApproachTime = exports.rowSeconds = exports.pulses = void 0;
 const city_1 = require("js/city");
 const pace_1 = require("js/pace");
 Object.defineProperty(exports, "rowSeconds", { enumerable: true, get: function () { return pace_1.rowSeconds; } });
 const ballistics_1 = require("js/ballistics");
 const ordnance_1 = require("js/ordnance");
+const melee_1 = require("js/melee");
 const squad_1 = require("js/squad");
 const air_raid_1 = require("js/air-raid");
 const stats_1 = require("js/stats");
@@ -11573,26 +11586,44 @@ const byDepth = (a, b) => a.z - b.z;
 const hitWidths = {
     normal: .136, fast: .129, giant: .236, runner: .132, medic: .155, tank: .216, barrel: .15, block: 0
 };
+// Keep the last approach straight. A missed column can be reacquired
+// at the front, but never during a committed swing.
+const sight = 5, fullSight = 3, commitDistance = 1.5;
 // Original motion seconds from fog to squad. Add row spacing in the same
 // units before converting once to active battle seconds in addEnemy.
 const units = {
-    normal: { hpRatio: 1, seconds: 5.9, damage: 1 },
-    fast: { hpRatio: 0.6, seconds: 4.35, damage: 1 },
-    giant: { hpRatio: 5, seconds: 6.7, damage: 3 },
-    tank: { hpRatio: 2.8, seconds: 6.35, damage: 4 },
-    medic: { hpRatio: 1.2, seconds: 6.1, damage: 2 },
-    runner: { hpRatio: .8, seconds: 4.8, damage: 2 },
-    barrel: { hpRatio: 0.4, seconds: 6.8, damage: 0 },
-    block: { hpRatio: 0, seconds: 5.8, damage: 4 }
+    normal: { hpRatio: 1, seconds: 5.9 },
+    fast: { hpRatio: 0.6, seconds: 4.35 },
+    giant: { hpRatio: 5, seconds: 6.7 },
+    tank: { hpRatio: 2.8, seconds: 6.35 },
+    medic: { hpRatio: 1.2, seconds: 6.1 },
+    runner: { hpRatio: .8, seconds: 4.8 },
+    barrel: { hpRatio: 0.4, seconds: 6.8 },
+    block: { hpRatio: 0, seconds: 5.8 }
 };
 exports.bossApproachTime = (0, pace_1.monsterSpan)(6.3);
+exports.reviveSeconds = 6;
 const clamp = (v, limit) => Math.max(-limit, Math.min(limit, v));
 /** One self-contained run. The caller drives time, input, and consumes the event queue. */
 class Battle {
+    get peakSoldiers() { return this.peak; }
+    get protectionLeft() {
+        // The HUD and every source of damage share the same expiry tick.
+        const left = this.protectedUntil - this.elapsed;
+        return left > 1e-8 ? left : 0;
+    }
+    get soldiers() { return this.roster; }
+    set soldiers(n) {
+        this.roster = n;
+        this.peak = Math.max(this.peak, n);
+    }
     get charge() { return this.groundCounter; }
-    get swarm() { var _a, _b; return (_b = (_a = this.swarms.find(s => s.lane === this.lane)) !== null && _a !== void 0 ? _a : this.swarms[0]) !== null && _b !== void 0 ? _b : null; }
+    get swarm() { var _a, _b; return (_b = (_a = this.swarms.find(s => !s.missed && s.lane === this.lane)) !== null && _a !== void 0 ? _a : this.swarms.find(s => !s.missed)) !== null && _b !== void 0 ? _b : null; }
     constructor(level, upgrades = [], random = Math.random, weapon = (0, weapons_1.weaponStats)(levels_1.levels[level - 1]), combatRandom = random) {
         var _a;
+        this.roster = 0;
+        this.peak = 0;
+        this.protectedUntil = 0;
         this.elapsed = 0;
         this.distance = 0;
         this.x = -0.5;
@@ -11636,8 +11667,10 @@ class Battle {
         this.nextId = 0;
         this.fireTimer = 0;
         this.enemyPool = [];
+        this.frontLine = new melee_1.FrontLine();
         this.shots = [];
         this.shotPool = [];
+        this.gateTargets = [];
         this.candidates = [];
         this.carry = 0;
         this.bossApproach = 0;
@@ -11656,8 +11689,6 @@ class Battle {
         this.reward = this.config.reward;
         const stats = (0, stats_1.combatStats)(upgrades, weapon);
         this.initialSoldiers = this.soldiers = stats.soldiers;
-        // Two recruits moved to the opening gates. Revives skip those gates.
-        this.rescueSquad = stats.soldiers + 2;
         this.weaponIndex = weapon.index;
         this.skillActive = (0, weapons_1.skillUnlocked)((_a = weapon.level) !== null && _a !== void 0 ? _a : 1);
         this.roundAttack = stats.attackBasis;
@@ -11758,15 +11789,31 @@ class Battle {
     // Use one clock for every weapon. Unused cycles cannot accumulate during
     // a quiet interval. A new salvo freezes the aim and the roster at launch.
     fire(dt) {
-        var _a, _b;
+        var _a;
         const hz = this.shotsPerSecond, cycles = dt * hz;
-        const front = this.gates[0];
-        const gate = front && front.kind !== 'chain' && front.remaining > 1e-6 ?
-            this.gates.find(g => g.kind === front.kind && g.lane === this.lane && g.hits < g.required) : undefined;
-        const crowd = this.enemies.some(e => this.canHitMob(e, this.lane));
+        // Even with a captive, adjacent occupied rays are closer together
+        // than a red body or a gate. Their extremes bound all possible targets.
+        // The depth sweep still resolves cover and damage one ray at a time.
+        const vacancy = this.vacancy, r = (0, squad_1.ranks)(this.soldiers, vacancy);
+        const center = (0, squad_1.formationCenter)(this.x, r), empty = (0, squad_1.emptyColumn)(r, vacancy);
+        const left = (0, squad_1.columnX)(center, r, empty === 0 ? 1 : 0);
+        const right = (0, squad_1.columnX)(center, r, r.columns - (empty === r.columns - 1 ? 2 : 1));
+        const front = this.gates[0], gates = this.gateTargets;
+        gates.length = 0;
+        if (front && front.kind !== 'chain' && front.remaining > 1e-6) {
+            const firstLane = this.laneAt(left), lastLane = this.laneAt(right);
+            for (const g of this.gates) {
+                if (g.kind !== front.kind)
+                    break;
+                if (g.hits < g.required && g.lane >= firstLane && g.lane <= lastLane)
+                    gates.push(g);
+            }
+        }
+        const crowd = this.enemies.some(e => this.canHitMob(e) &&
+            (!e.swarm || e.x - left >= -hitWidths.normal && e.x - right <= hitWidths.normal));
         const ground = crowd || this.enemies.some(e => e.hp > 0 && e.type === 'barrel');
         const flyer = (_a = this.air) === null || _a === void 0 ? void 0 : _a.flyers.find(f => f.targetable && f.aligned(this.x));
-        const air = !!flyer && !gate && !this.egg && (flyer.holding || !ground);
+        const air = !!flyer && !gates.length && !this.egg && (flyer.holding || !ground);
         this.aimingAt = air ? flyer.id : 0;
         this.aimWeight = Math.max(0, Math.min(1, this.aimWeight + dt * (air ? 7 : -6)));
         if (air)
@@ -11774,22 +11821,29 @@ class Battle {
         else if (!this.aimWeight)
             this.airAim = undefined;
         let count = Math.max(0, Math.ceil(cycles - this.fireTimer - 1e-9));
-        if (!gate && !ground && !this.boss && !this.egg && !air)
+        if (!gates.length && !ground && !this.boss && !this.egg && !air)
             count = 0;
-        if (count && gate && !ground) {
-            const step = gate.kind === 'lock' ? 3 : 1;
-            let needed = Math.ceil((gate.required - gate.hits) / step);
-            for (const shot of this.shots)
-                if (shot.gateId === gate.id)
-                    needed--;
-            count = Math.max(0, Math.min(count, needed));
+        if (count && gates.length && !ground) {
+            // One salvo can advance every covered gate. Stop only when all of
+            // them have enough incoming shots, not when the first one is full.
+            let needed = 0;
+            for (const g of gates) {
+                let remaining = Math.ceil((g.required - g.hits) / (g.kind === 'lock' ? 3 : 1));
+                for (const shot of this.shots)
+                    if (shot.gateIds[g.lane] === g.id)
+                        remaining--;
+                needed = Math.max(needed, remaining);
+            }
+            count = Math.min(count, needed);
         }
         const first = this.elapsed - dt + this.fireTimer / hz;
         this.fireTimer = Math.max(0, this.fireTimer + count - cycles);
         for (let i = 0; i < count; i++) {
             const shot = this.shotPool.pop() || new ballistics_1.Volley();
             this.lastVolley = first + i / hz;
-            shot.launch(this.soldiers, this.x, this.lane, this.lastVolley, air, (_b = gate === null || gate === void 0 ? void 0 : gate.id) !== null && _b !== void 0 ? _b : 0, this.vacancy);
+            shot.launch(this.soldiers, this.x, this.lane, this.lastVolley, air, vacancy);
+            for (const g of gates)
+                shot.gateIds[g.lane] = g.id;
             shot.id = ++this.volleyId;
             if (air) {
                 shot.aim = this.airAim;
@@ -11838,16 +11892,22 @@ class Battle {
             this.hitEnemy(target, damage, critical, info);
     }
     canHitMob(e, lane) {
-        return e.hp > 0 && e.type !== 'barrel' && e.type !== 'block' && (!e.entry || e.entry.landed) && (!e.swarm || this.laneAt(e.x) === lane);
+        return e.hp > 0 && e.z <= levels_1.horizonZ && e.type !== 'barrel' && e.type !== 'block' && (!e.entry || e.entry.landed) &&
+            (!e.swarm || lane === undefined || this.laneAt(e.x) === lane);
     }
-    intercept(shot, target, reach) {
+    intercept(shot, target, reach = 0) {
         const sums = this.contactDamage;
         sums.fill(0);
         const mob = 'swarm' in target && target.type !== 'barrel' && target.type !== 'block';
         const budget = mob && (shot.skill === 'pierce' || shot.skill === 'pulse') ? ballistics_1.depthBudget[shot.skill] : undefined;
         let contact = false, deepest = 0;
         for (let col = 0; col < shot.shape.columns; col++) {
-            if (!shot.live[col] || Math.abs(shot.x(col) - target.x) > reach)
+            if (!shot.live[col])
+                continue;
+            const x = shot.x(col);
+            // A ray exactly on a seam belongs to just one gate, independent
+            // of the order of the two gates in the collision list.
+            if ('hits' in target ? this.laneAt(x) !== target.lane : Math.abs(x - target.x) > reach)
                 continue;
             const layer = shot.layer[col];
             // A secondary hit cannot light a barrel, advance a gate, or break an egg.
@@ -11877,10 +11937,7 @@ class Battle {
         if (!contact)
             return;
         if ('hits' in target) {
-            if (target.id === shot.gateId) {
-                this.hitGate(target);
-                shot.gateId = 0;
-            }
+            this.hitGate(target);
             return;
         }
         for (let i = 0; i <= deepest && target.hp > 0; i++) {
@@ -11930,7 +11987,7 @@ class Battle {
         const targets = this.candidates;
         targets.length = 0;
         for (const e of this.enemies)
-            if (e.type !== 'block' && e.hp > 0 && (!e.entry || e.entry.landed))
+            if (e.type !== 'block' && e.hp > 0 && e.z <= levels_1.horizonZ && (!e.entry || e.entry.landed))
                 targets.push(e);
         if (this.egg)
             targets.push(this.egg);
@@ -11959,8 +12016,11 @@ class Battle {
                     if (target.previousZ < from - 1e-7)
                         continue;
                     if ('hits' in target) {
-                        if (target.id === shot.gateId)
-                            this.intercept(shot, target, 1 / target.lanes);
+                        if (shot.gateIds[target.lane] === target.id) {
+                            if (target.hits < target.required)
+                                this.intercept(shot, target);
+                            shot.gateIds[target.lane] = 0;
+                        }
                     }
                     else if (target.hp > 0) {
                         if (target.type === 'egg') {
@@ -11971,9 +12031,7 @@ class Battle {
                             this.intercept(shot, target, .71);
                         }
                         else {
-                            if (target.swarm && this.laneAt(target.x) !== shot.lane)
-                                continue;
-                            this.intercept(shot, target, target.swarm ? .136 : hitWidths[target.type] * (target.elite ? 1.28 : 1));
+                            this.intercept(shot, target, target.swarm ? hitWidths.normal : hitWidths[target.type] * (target.elite ? 1.28 : 1));
                         }
                     }
                 }
@@ -12008,7 +12066,7 @@ class Battle {
                 this.distance += step * city_1.marchSpeed;
                 this.drill();
                 this.fire(step);
-                this.updateEnemies(step);
+                this.updateEnemies(step, step * city_1.marchSpeed);
             }
             else {
                 this.distance += step * city_1.marchSpeed;
@@ -12035,7 +12093,7 @@ class Battle {
                     }
                     if (this.soldiers > 0)
                         this.fire(step);
-                    this.updateEnemies(step);
+                    this.updateEnemies(step, step * city_1.marchSpeed);
                 }
                 if (this.soldiers > 0)
                     this.advanceRoute();
@@ -12203,7 +12261,7 @@ class Battle {
             return;
         }
         this.syncWarning(cast);
-        if (result === 'impact' && cast.lanes.includes(this.lane)) {
+        if (result === 'impact' && cast.lanes.includes(this.lane) && !this.protectionLeft) {
             this.stagger = Math.max(this.stagger, c.stagger);
             this.damage(Math.max(c.damage, Math.ceil(this.soldiers * c.fraction)));
         }
@@ -12275,6 +12333,8 @@ class Battle {
                 this.emit('pass', gate.x, 0, '攻击速度 ' + label + '%');
                 break;
             case 'soldier':
+                if (n < 0 && this.protectionLeft)
+                    return;
                 this.soldiers = Math.max(0, this.soldiers + n);
                 this.emit('pass', gate.x, 0, '人数 ' + label);
                 break;
@@ -12299,6 +12359,7 @@ class Battle {
         unit.entry = undefined;
         unit.elite = false;
         unit.offset = x;
+        unit.facing = 0;
         unit.walkTime = 0;
         unit.previousZ = unit.z = levels_1.horizonZ;
         // Road props retain their existing timing, independent of zombie gait.
@@ -12307,6 +12368,8 @@ class Battle {
         unit.hp = unit.maxHp = hp;
         unit.flash = 0;
         unit.frozenUntil = unit.frostReady = 0;
+        unit.rootedUntil = unit.strikeAt = unit.readyAt = unit.strikeX = 0;
+        unit.queued = false;
         this.enemies.push(unit);
         return unit;
     }
@@ -12377,7 +12440,12 @@ class Battle {
         this.nextVolley = this.elapsed + config.cooldown;
     }
     sideEntry(enemy, side, kind) {
-        const entry = enemy.entry = new city_1.StreetEntry(this.level, this.distance, side, kind);
+        let entry = new city_1.StreetEntry(this.level, this.distance, side, kind);
+        // A tall window on the last block may still be occupied as the boss
+        // arrives. Use the next visible facade without speeding up the climb.
+        if (kind === 'window' && this.elapsed + entry.duration >= this.duration - levels_1.bossLead - .05)
+            entry = new city_1.StreetEntry(this.level, this.distance, side, kind, 1);
+        enemy.entry = entry;
         enemy.elite = kind === 'roof';
         enemy.x = entry.x;
         enemy.previousZ = enemy.z = entry.z;
@@ -12391,11 +12459,14 @@ class Battle {
         enemy.remaining = after;
         enemy.nextHeal += entry.duration;
     }
-    updateEnemies(dt) {
+    updateEnemies(dt, travel = 0) {
         if (!this.enemies.length)
             return;
         const formation = (0, squad_1.ranks)(this.soldiers, this.vacancy), center = (0, squad_1.formationCenter)(this.x, formation);
+        const halfSpan = (formation.columns - 1) * formation.spacing * .5;
         for (const enemy of this.enemies) {
+            if (enemy.hp <= 0)
+                continue;
             enemy.flash = Math.max(0, enemy.flash - dt * 8);
             const entry = enemy.entry;
             if (entry) {
@@ -12408,15 +12479,23 @@ class Battle {
                     continue;
                 }
             }
-            const moveTime = enemy.frozenUntil > this.elapsed ? dt * ordnance_1.frostSpeed : dt;
-            approach(enemy, moveTime);
-            enemy.walkTime += moveTime * pace_1.groundRate;
-            if (enemy.swarm)
+            if (enemy.type === 'block' || enemy.type === 'barrel') {
+                approach(enemy, dt);
+                continue;
+            }
+            const rooted = enemy.rootedUntil > this.elapsed;
+            const moveTime = rooted || enemy.strikeAt ? 0 : enemy.frozenUntil > this.elapsed ? dt * ordnance_1.frostSpeed : dt;
+            (0, melee_1.advanceWalker)(enemy, moveTime, travel);
+            if (rooted || enemy.z > levels_1.horizonZ || enemy.strikeAt)
+                continue;
+            if (!enemy.queued && enemy.z > melee_1.meleeDistance)
+                enemy.walkTime += moveTime * pace_1.groundRate;
+            if (enemy.swarm && enemy.z > melee_1.meleeDistance)
                 continue;
             if (enemy.type === 'medic' && enemy.hp > 0 && this.elapsed >= enemy.nextHeal) {
                 enemy.nextHeal = this.elapsed + 1.8;
                 for (const friend of this.enemies) {
-                    if (friend.swarm || friend.entry && !friend.entry.landed || friend.hp <= 0 || friend.hp === friend.maxHp || friend.type === 'barrel')
+                    if (friend.swarm || friend.hp === friend.maxHp || !this.canHitMob(friend))
                         continue;
                     if (Math.abs(friend.x - enemy.x) < .8 && Math.abs(friend.z - enemy.z) < 9) {
                         friend.hp = Math.min(friend.maxHp, friend.hp + Math.ceil(friend.maxHp * .18));
@@ -12424,50 +12503,78 @@ class Battle {
                     }
                 }
             }
-            if (enemy.type !== 'block' && enemy.type !== 'barrel' && enemy.z > 1.5) {
-                const fast = enemy.type === 'runner' || enemy.type === 'fast';
-                const near = Math.max(0, Math.min(1, (enemy.z - 2) / 18));
-                const fan = Math.min(1, (.145 + formation.width * .39) + Math.max(0, enemy.z - 26) * .018);
-                const target = center + enemy.offset * near * fan;
-                const weave = enemy.type === 'runner' ? .21 * near * Math.sin(enemy.walkTime * 4 + enemy.id) : 0;
-                const move = (fast ? .92 : .72) * moveTime * pace_1.groundRate;
-                enemy.x += clamp(clamp(target + weave, .9) - enemy.x, move);
+            if (enemy.z <= commitDistance && enemy.z > melee_1.meleeDistance)
+                continue;
+            if (enemy.z >= sight) {
+                // Runners weave around their own approach, independent of input.
+                if (enemy.type === 'runner') {
+                    const weave = .21 * (0, city_1.smoothStep)((enemy.z - sight) / 15) * Math.sin(enemy.walkTime * 4 + enemy.id);
+                    enemy.x += clamp(clamp(enemy.offset + weave, .9) - enemy.x, .92 * moveTime * pace_1.groundRate);
+                }
+                continue;
             }
+            const dx = center - enemy.x;
+            const side = Math.max(0, Math.abs(dx) - halfSpan) * squad_1.halfWidth;
+            const distance = Math.sqrt(side * side + enemy.z * enemy.z);
+            const tracking = enemy.z <= melee_1.meleeDistance ? 1 : (0, city_1.smoothStep)((sight - distance) / (sight - fullSight));
+            const fast = enemy.type === 'runner' || enemy.type === 'fast';
+            const move = (fast ? .38 : .30) * moveTime * pace_1.groundRate * tracking;
+            // At contact, stay beside the nearest occupied flank. Steering all
+            // the way to the centre would funnel the whole crowd into one spot.
+            const step = enemy.z <= melee_1.meleeDistance ? dx - clamp(dx, halfSpan) : dx;
+            enemy.x += clamp(step, move);
+            if (enemy.z <= melee_1.meleeDistance && step)
+                enemy.walkTime += moveTime * pace_1.groundRate;
+            enemy.facing += clamp(dx * tracking - enemy.facing, moveTime * .65);
         }
         this.enemies.sort(byDepth);
-        // Keep shoulders apart within the same rank. Distant rows may overlap
-        // in depth, so the neighbor scan stops at the next depth band.
+        // Keep shoulders apart within the same rank. Limit lateral nudges to
+        // one rank of neighbours even if hundreds of enemies arrive together.
         for (let i = 1; i < this.enemies.length; i++) {
             const e = this.enemies[i];
-            if (e.swarm || e.type === 'barrel' || e.type === 'block' || e.entry && !e.entry.landed)
+            if (e.hp <= 0 || e.swarm || e.type === 'barrel' || e.type === 'block' || e.entry && !e.entry.landed || e.z > levels_1.horizonZ)
                 continue;
-            for (let j = i - 1; j >= 0; j--) {
+            for (let j = i - 1; j >= 0 && j >= i - 14; j--) {
                 const near = this.enemies[j], delta = e.z - near.z;
                 if (delta > 2.1)
                     break;
-                if (near.swarm || near.type === 'block' || near.type === 'barrel' || near.entry && !near.entry.landed)
+                if (near.hp <= 0 || near.swarm || near.type === 'block' || near.type === 'barrel' || near.entry && !near.entry.landed)
                     continue;
                 const separation = .73 * (hitWidths[e.type] + hitWidths[near.type]) * (1 - delta / 2.1);
                 const dx = e.x - near.x;
                 if (Math.abs(dx) >= separation)
                     continue;
                 const movement = Math.min(dt * pace_1.groundRate * .59, (separation - Math.abs(dx)) * .5) * (dx > 0 ? 1 : -1);
-                e.x = clamp(e.x + movement, .926);
-                near.x = clamp(near.x - movement, .926);
+                if (!e.strikeAt && e.rootedUntil <= this.elapsed)
+                    e.x = clamp(e.x + movement, .926);
+                if (!near.strikeAt && near.rootedUntil <= this.elapsed)
+                    near.x = clamp(near.x - movement, .926);
             }
         }
-        // Compact survivors in-place. A monster is removed on contact, even if blocked by a shield.
+        if (!this.targetPractice) {
+            this.frontLine.clear();
+            for (const e of this.enemies) {
+                if (!this.canHitMob(e))
+                    continue;
+                this.frontLine.place(e, dt, e.rootedUntil > this.elapsed);
+                if (e.z <= commitDistance || e.strikeAt)
+                    (0, melee_1.resolveFront)(this, e);
+                if (!this.soldiers)
+                    break;
+            }
+        }
+        // A lane prop passes once. A living walker stays, even outside the
+        // visible street, and is returned to the pool only after a kill.
         let count = 0;
         for (const enemy of this.enemies) {
-            if (enemy.hp > 0 && enemy.z > 0) {
+            const prop = enemy.type === 'block' || enemy.type === 'barrel';
+            if (enemy.hp > 0 && (!prop || enemy.z > 0)) {
                 this.enemies[count++] = enemy;
                 continue;
             }
             const group = enemy.group;
             if (group) {
                 group.left--;
-                if (enemy.hp > 0)
-                    group.missed = true;
                 if (group.left === 0) {
                     if (!group.missed) {
                         this.roundAttack *= 1.18;
@@ -12477,12 +12584,8 @@ class Battle {
                 }
                 enemy.group = undefined;
             }
-            if (!this.targetPractice && enemy.hp > 0 && this.soldiers > 0 && units[enemy.type].damage) {
-                const collision = enemy.type === 'block' || enemy.swarm ? this.laneAt(enemy.x) === this.lane :
-                    Math.abs(enemy.x - this.x) <= (enemy.type === 'giant' ? 0.5 : 0.32);
-                if (collision)
-                    this.damage(units[enemy.type].damage);
-            }
+            if (!this.targetPractice && enemy.hp > 0 && enemy.type === 'block' && this.laneAt(enemy.x) === this.lane)
+                this.damage(4);
             this.enemyPool.push(enemy);
         }
         this.enemies.length = count;
@@ -12507,7 +12610,7 @@ class Battle {
     explode(barrel) {
         this.emit('explode', barrel.x, barrel.z, '连环爆炸');
         for (const enemy of this.enemies) {
-            if ((!enemy.entry || enemy.entry.landed) && enemy.type !== 'block' && enemy.type !== 'barrel' &&
+            if (this.canHitMob(enemy) &&
                 Math.abs(enemy.x - barrel.x) < 0.95 && Math.abs(enemy.z - barrel.z) < 10) {
                 this.hitEnemy(enemy, Math.round(this.config.normalHp * barrel.strength * 3.25), false, { source: 'barrel' });
             }
@@ -12517,7 +12620,8 @@ class Battle {
         boss.flash = Math.max(0, boss.flash - dt * 8);
         boss.previousZ = boss.z;
         this.bossApproach = Math.min(exports.bossApproachTime, this.bossApproach + dt);
-        this.distance += dt * city_1.marchSpeed * (1 - (0, city_1.smoothStep)(this.bossApproach / 4));
+        const travel = dt * city_1.marchSpeed * (1 - (0, city_1.smoothStep)(this.bossApproach / 4));
+        this.distance += travel;
         boss.z = 10 + (levels_1.horizonZ - 10) * Math.pow(1 - this.bossApproach / exports.bossApproachTime, 3);
         boss.x = boss.rush = 0;
         // The lunge is part of the physical target, shared with the mesh. A
@@ -12532,7 +12636,7 @@ class Battle {
         }
         this.fire(dt);
         if (this.enemies.length)
-            this.updateEnemies(dt);
+            this.updateEnemies(dt, travel);
         if (this.state !== 'playing')
             return;
         this.bossTime += dt;
@@ -12576,15 +12680,17 @@ class Battle {
             this.emit('rage', boss.x, boss.z, '首领狂暴');
         }
     }
-    damage(amount) {
+    damage(amount, x = this.x) {
+        if (this.protectionLeft || !this.soldiers)
+            return;
         if (this.shield > 0) {
             this.shield--;
-            this.emit('shield', this.x, 0, '护盾抵挡');
+            this.emit('shield', x, 0, '护盾抵挡');
             return;
         }
         const lost = Math.min(this.soldiers, amount);
         this.soldiers -= lost;
-        this.emit('hurt', this.x, 0, '-' + lost + ' 人');
+        this.emit('hurt', x, 0, '-' + lost + ' 人');
         if (this.soldiers === 0)
             this.lose();
     }
@@ -12597,8 +12703,9 @@ class Battle {
     revive() {
         if (this.state !== 'lost' || this.reviveUsed)
             return false;
-        this.soldiers = this.tutorialRescue ? this.rescueSquad : Math.ceil(this.rescueSquad / 2);
-        this.reviveUsed = !this.tutorialRescue;
+        this.soldiers = this.peak;
+        this.reviveUsed = true;
+        this.protectedUntil = this.elapsed + exports.reviveSeconds;
         this.tutorialRescue = false;
         this.clearCast();
         this.stagger = 0;
@@ -12666,7 +12773,9 @@ const pace_1 = require("js/pace");
 // Both the street meshes and the combat simulation address the same 12m lots.
 // Distances here are measured along the street, never in device pixels.
 exports.lotLength = 12;
-exports.marchSpeed = .82;
+// Signed street displacement, independent of the route and supply clocks.
+// Normal walkers cover ~0.52 m in their last second before contact.
+exports.marchSpeed = -.11;
 exports.entryDepth = 40;
 // Pick a ledge ahead by the extra distance the squad covers during a
 // typical descent. Keep the camera, lot grid and landing point continuous.
@@ -12725,7 +12834,7 @@ exports.smoothStep = smoothStep;
 // This is a real off-road actor. It is not hittable until it touches the
 // asphalt. After landing its normal road path continues at the landing Z.
 class StreetEntry {
-    constructor(level, distance, side, kind) {
+    constructor(level, distance, side, kind, lotOffset = 0) {
         this.side = side;
         this.kind = kind;
         this.elapsed = 0;
@@ -12739,7 +12848,7 @@ class StreetEntry {
         this.phase = 0;
         const roof = kind === 'roof';
         // Use the same facade grid as the atlas, even on a lot boundary.
-        this.lot = Math.floor((distance + exports.entryLookAhead + exports.entryDepth - exports.windowOffset) / exports.lotLength + 1e-9);
+        this.lot = Math.floor((distance + exports.entryLookAhead + exports.entryDepth - exports.windowOffset) / exports.lotLength + 1e-9) + lotOffset;
         this.index = buildingIndex(level, this.lot, side);
         this.startZ = lotZ(this.lot) + exports.windowOffset;
         this.x0 = wallX(this.index);
@@ -12801,6 +12910,111 @@ class StreetEntry {
     }
 }
 exports.StreetEntry = StreetEntry;
+
+},
+"js/melee":function(module,exports,require,requestAnimationFrame){
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.FrontLine = exports.swingInterval = exports.recovery = exports.windup = exports.meleeDistance = void 0;
+exports.advanceWalker = advanceWalker;
+exports.resolveFront = resolveFront;
+const levels_1 = require("js/levels");
+const squad_1 = require("js/squad");
+exports.meleeDistance = 1, exports.windup = .45, exports.recovery = .32, exports.swingInterval = 1.5;
+const reach = .64 / squad_1.halfWidth;
+// Follow the original road curve in street coordinates, then subtract only
+// this tick's camera motion. At the old finish line keep walking at the
+// curve's terminal speed. A stopped or obstructed walker builds no debt.
+function advanceWalker(e, walk, travel) {
+    e.previousZ = e.z;
+    const before = e.remaining;
+    e.remaining = Math.max(0, before - walk);
+    const stride = (0, levels_1.roadZ)(before, e.duration) - (0, levels_1.roadZ)(e.remaining, e.duration)
+        + Math.max(0, walk - before) * levels_1.horizonZ / (5 * e.duration);
+    e.z = Math.max(exports.meleeDistance, e.z - stride - travel);
+}
+// Snap to a live column, including the clamped flanks of a wide formation.
+// The air raider can leave an empty slot until its prisoner returns.
+function nearest(b, x) {
+    const vacancy = b.vacancy, r = (0, squad_1.ranks)(b.soldiers, vacancy), center = (0, squad_1.formationCenter)(b.x, r);
+    const first = (0, squad_1.columnX)(center, r, 0);
+    let col = Math.max(0, Math.min(r.columns - 1, Math.round((x - first) / r.spacing)));
+    if (col === (0, squad_1.emptyColumn)(r, vacancy)) {
+        if (r.columns === 1)
+            return Infinity;
+        col += col === 0 || col < r.columns - 1 && x > (0, squad_1.columnX)(center, r, col) ? 1 : -1;
+    }
+    return (0, squad_1.columnX)(center, r, col);
+}
+// Rasterise only the depth of the last occupied rank, front to back.
+// A crowd of any size visits a bounded number of road cells per body.
+// These cells control spacing only. Both guns and claws use exact X.
+class FrontLine {
+    constructor() {
+        this.depth = new Float64Array(129);
+        this.end = 0;
+    }
+    clear() { this.depth.fill(0); this.end = exports.meleeDistance + .15; }
+    place(e, dt, rooted) {
+        e.queued = false;
+        if (e.z > this.end)
+            return;
+        const large = e.type === 'giant' || e.type === 'tank';
+        const width = large ? .085 : .067;
+        const left = Math.max(0, Math.ceil((e.x + 1 - width) * 64));
+        const right = Math.min(128, Math.floor((e.x + 1 + width) * 64));
+        let stop = 0;
+        for (let j = left; j <= right; j++)
+            stop = Math.max(stop, this.depth[j]);
+        if (stop && e.z <= stop + 1e-6) {
+            e.queued = true;
+            if (!rooted)
+                e.z = Math.max(e.z, Math.min(stop, e.previousZ + dt * .55));
+        }
+        if (!e.queued && e.z > exports.meleeDistance + .15)
+            return;
+        const edge = e.z + (large ? 1 : .82);
+        for (let j = left; j <= right; j++)
+            this.depth[j] = Math.max(this.depth[j], edge);
+        this.end = Math.max(this.end, edge);
+    }
+}
+exports.FrontLine = FrontLine;
+function resolveFront(b, e) {
+    var _a;
+    const now = b.elapsed;
+    if (e.rootedUntil > now) {
+        e.strikeAt = 0;
+        return;
+    }
+    if (e.strikeAt) {
+        if (now + 1e-8 >= e.strikeAt && e.readyAt < e.strikeAt) {
+            // Consume this swing even if the target sidestepped or was shielded.
+            e.readyAt = e.strikeAt + exports.swingInterval - exports.windup;
+            if (!e.queued && e.z <= exports.meleeDistance + .15 && b.soldiers) {
+                const x = nearest(b, e.strikeX);
+                if (Math.abs(x - e.strikeX) <= reach && Math.abs(x - e.x) <= reach)
+                    b.damage(e.elite ? 2 : 1, x);
+            }
+        }
+        if (now >= e.strikeAt + exports.recovery)
+            e.strikeAt = 0;
+        return;
+    }
+    if (e.queued || e.z > exports.meleeDistance + 1e-6)
+        return;
+    if (e.group)
+        e.group.missed = true;
+    if (!b.soldiers || now + 1e-8 < e.readyAt || ((_a = b.skill) === null || _a === void 0 ? void 0 : _a.sourceId) === e.id)
+        return;
+    const target = nearest(b, e.x);
+    if (Math.abs(target - e.x) > reach)
+        return;
+    e.strikeX = target;
+    // Dephase the first swing without consuming the gun or card RNG.
+    const wait = e.readyAt ? 0 : (e.id * 7 % 13) * .018;
+    e.strikeAt = now + wait + exports.windup;
+}
 
 },
 "js/air-raid":function(module,exports,require,requestAnimationFrame){
@@ -12938,7 +13152,7 @@ class Flyer {
                 this.dive = (0, exports.smooth)(this.time / exports.diveTime);
                 if (this.dive >= 1) {
                     // A lone survivor cannot rescue themself. Never strand the player at zero DPS.
-                    if (b.soldiers <= 1) {
+                    if (b.soldiers <= 1 || b.protectionLeft) {
                         this.setPhase('spent');
                         break;
                     }
@@ -13820,6 +14034,8 @@ class Hud {
             }
         this.gateView.draw(b);
         for (const s of b.swarms) {
+            if (s.missed)
+                continue;
             const center = b.laneX(s.lane);
             const target = b.enemies.find(e => e.group === s);
             if (target) {
@@ -13872,7 +14088,7 @@ class Hud {
         this.usedBars = 0;
         for (let pass = 0; pass < 2; pass++)
             for (const e of b.enemies) {
-                if (e.hp <= 0 || e.swarm || e.entry && !e.entry.landed)
+                if (e.hp <= 0 || e.swarm || e.entry && !e.entry.landed || e.z > levels_1.horizonZ)
                     continue;
                 const target = e.id === this.tracked;
                 const medic = e.type === 'medic';
@@ -13942,9 +14158,16 @@ class Hud {
         p.rect(51, row + 27, 288, 33, 15, 'rgba(5,22,52,.88)', '#96d7ff', 1.3);
         p.icon('team', 70, row + 42, 31);
         p.text('人数 ' + (0, paint_1.compact)(b.soldiers), 87, row + 43, (b.soldiers < 100 ? 15 : b.soldiers < 1000 ? 13 : 11) + this.pulse, '#afff55', paint_1.ink, 2, 'left');
-        p.icon('bolt', 208, row + 43, 23);
-        const dps = 'DPS ' + (0, paint_1.compact)(b.dps, 11);
-        p.text(dps, 222, row + 43, Math.min(14, 180 / dps.length), '#fff3a1', paint_1.ink, 2, 'left');
+        if (b.protectionLeft) {
+            p.rect(201, row + 30, 132, 26, 12, '#075b74', '#91fbff', 1);
+            const left = Math.ceil((b.protectionLeft - 1e-8) * 10) / 10;
+            p.text('无敌 ' + left.toFixed(1) + ' 秒', 267, row + 43, 14, '#e0ffff', paint_1.ink, 2);
+        }
+        else {
+            p.icon('bolt', 208, row + 43, 23);
+            const dps = 'DPS ' + (0, paint_1.compact)(b.dps, 11);
+            p.text(dps, 222, row + 43, Math.min(14, 180 / dps.length), '#fff3a1', paint_1.ink, 2, 'left');
+        }
         if (!trial) {
             const remaining = b.boss ? Math.max(0, Math.ceil(b.bossLimit - b.bossTime)) : Math.max(0, Math.ceil(b.duration - levels_1.bossLead - b.elapsed));
             const label = b.boss ? '决战 ' + remaining + 's' : Math.floor(remaining / 60) + ':' + ('0' + remaining % 60).slice(-2);
@@ -13965,12 +14188,17 @@ class Hud {
         p.rect(0, base - 46, 390, h - base + 46, 0, p.fade(base - 46, h - base + 46, 'rgba(4,17,34,0)', 'rgba(4,17,34,.85)', '#071431'));
         // Draw a compact count above the entire squad, even when the visible formation is capped.
         const formation = (0, squad_1.ranks)(b.soldiers, b.vacancy);
-        const head = this.world.project((0, squad_1.formationCenter)(b.x, formation), 0, formation.scale * 1.92);
-        const cy = head.y - 17;
+        const teamX = (0, squad_1.formationCenter)(b.x, formation);
+        const head = this.world.project(teamX, 0, formation.scale * 1.92);
+        const close = b.enemies.some(e => e.z < 2.2 && b.canHitMob(e) && Math.abs(e.x - teamX) < formation.width * .5 + .17);
+        // Slide the count to the open side at contact. The aiming pointer stays
+        // over the selected lane and the moving arms stay visible above the line.
+        const side = teamX < 0 ? 1 : -1;
+        const cy = close ? head.y + 6 : head.y - 17;
         // A full formation stays inside the road at the edges. The aiming
         // pointer remains over the exact lane used for gates and dodging.
         const aimX = this.world.project(b.x, 0).x;
-        const cx = clamp(aimX, 40, 350);
+        const cx = clamp(close ? this.world.project(teamX + side * formation.width * .5, 0).x + side * 42 : aimX, 40, 350);
         const g = b.gates[0], swarm = b.swarm;
         const overlap = ((g === null || g === void 0 ? void 0 : g.kind) === 'portal' && this.world.project(g.x, g.z).y > cy - 17)
             || (b.egg && b.egg.lane === b.lane && this.world.project(b.egg.x, b.egg.z).y > cy - 26);
@@ -13984,7 +14212,7 @@ class Hud {
                     p.rect(cx - 24 + i * 12, cy + 5.6, 10, 2.4, 1, flash ? '#fff7bc' : i < b.charge ? tint : '#465572');
             }
             if (!trial && b.lanes === 4) {
-                p.poly([aimX - 6, cy + 10, aimX, cy + 16, aimX + 6, cy + 10], b.danger.includes(b.lane) ? '#ff634b' : '#ffdb4d', paint_1.ink, 1.5);
+                p.poly([aimX - 6, head.y - 7, aimX, head.y - 1, aimX + 6, head.y - 7], b.danger.includes(b.lane) ? '#ff634b' : '#ffdb4d', paint_1.ink, 1.5);
             }
         }
         if (b.skill) {
@@ -14011,11 +14239,13 @@ class Hud {
         else if (b.elapsed >= levels_1.splitTime - 4 && b.elapsed < levels_1.splitTime)
             hint = '即将扩为四车道  ·  ' + Math.ceil(levels_1.splitTime - b.elapsed) + ' 秒';
         else if (swarm && b.lane === swarm.lane)
-            hint = swarm.missed ? '已有漏网丧尸，换道增加人数' : '清空本路尸群  ·  攻击力 +18%';
+            hint = '清空本路尸群  ·  攻击力 +18%';
         else if ((g === null || g === void 0 ? void 0 : g.kind) === 'lock')
             hint = swarm ? '击破挡板加人数，清空尸群加攻击力' : '瞄准挡板打到 0，连续增加人数';
         else if ((g === null || g === void 0 ? void 0 : g.kind) === 'chain')
             hint = '选择数字更大的蓝道，增加人数';
+        else if (close && b.level === 1)
+            hint = '看到丧尸抬手，横移躲开挥爪';
         else if (b.enemies.some(e => e.type === 'medic'))
             hint = '对准绿十字，清掉前排打断治疗';
         else if (b.enemies.some(e => e.type === 'block'))
@@ -15656,6 +15886,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.ImpactView = void 0;
 const ordnance_1 = require("js/ordnance");
 const squad_1 = require("js/squad");
+const levels_1 = require("js/levels");
 // Decouple visual density from actual damage. Every mark is a real hit,
 // pending timed field or live status. No random draws enter the simulation.
 class ImpactView {
@@ -15716,7 +15947,7 @@ class ImpactView {
         let count = 0;
         if (b.weaponIndex === 2 || b.weaponIndex === 6) {
             for (const e of b.enemies) {
-                if (e.hp <= 0)
+                if (e.hp <= 0 || e.z > levels_1.horizonZ)
                     continue;
                 if (e.frozenUntil > b.elapsed) {
                     const pt = this.world.project(e.x, e.z, .09);
@@ -17136,6 +17367,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.World = void 0;
 const tracers_1 = require("js/tracers");
 const avenue_1 = require("js/avenue");
+const melee_1 = require("js/melee");
 const pace_1 = require("js/pace");
 const facades_1 = require("js/facades");
 const city_1 = require("js/city");
@@ -17214,8 +17446,8 @@ void main(){
     float sway=sin(stepPhase*.5)*.012;
     if(abs(joint)==1.){
       float foot=max(0.,.64-p.y);
-      p.z+=joint*foot*stride*.38;
-      p.y+=foot*max(0.,joint*cos(stepPhase))*.164;
+      p.z+=joint*foot*stride*.18;
+      p.y+=foot*max(0.,joint*cos(stepPhase))*.105;
       p.x+=joint*foot*(.082+motion.w*stride*.148);
     }else{
       // The receiver and firing arm share a shoulder pivot. Apply the
@@ -17552,7 +17784,8 @@ class World {
         const missing = b.vacancy;
         const r = (0, squad_1.ranks)(b.soldiers, missing), center = (0, squad_1.formationCenter)(b.x, r);
         const scale = r.scale, recoil = Math.max(0, 1 - (b.elapsed - b.lastVolley) * 10);
-        const step = b.distance * 5.3 + (b.boss ? .3 * Math.sin(b.elapsed * 2.6) : 0);
+        // Decreasing phase moves raised boots back, with guns still facing up road.
+        const step = b.distance * 19.7 + (b.boss ? .3 * Math.sin(b.elapsed * 2.6) : 0);
         // Anchor each row on the same projected columns. This keeps the two
         // flanks parallel and prevents lateral movement from clipping a rank.
         const room = (this.height - this.bottom - 58) / this.height;
@@ -17748,7 +17981,7 @@ class World {
         const split = b.lanes === 4 ? Math.min(150, 6 + Math.max(0, b.elapsed - levels_1.splitTime) * 98) : -10;
         const tile = Math.floor(b.distance / 24);
         for (let j = tile - 1; j <= tile + 4; j++)
-            this.place(this.bind('road' + ((j + 3) % 3)), 0, j * 24 - b.distance, 1, 0, split);
+            this.place(this.bind('road' + ((j % 3 + 3) % 3)), 0, j * 24 - b.distance, 1, 0, split);
         const lot = Math.floor(b.distance / city_1.lotLength);
         const opening = (_a = b.enemies.find(e => { var _a; return ((_a = e.entry) === null || _a === void 0 ? void 0 : _a.kind) === 'window' && e.entry.elapsed < (0, pace_1.monsterSpan)(.65); })) === null || _a === void 0 ? void 0 : _a.entry;
         for (let j = lot; j <= lot + 9; j++) {
@@ -17766,6 +17999,8 @@ class World {
         }
         let last = '', count = 0;
         for (const e of b.enemies) {
+            if (e.z > levels_1.horizonZ || e.hp <= 0)
+                continue;
             const size = e.swarm ? .8 : enemySizes[e.type] * (e.elite ? 1.27 : 1);
             const anim = e.type === 'barrel' || e.type === 'block' ? .5 : 2;
             const entry = e.entry;
@@ -17780,9 +18015,11 @@ class World {
                 count = this.bind(key);
             }
             const cast = b.skill;
+            const attack = b.elapsed - e.strikeAt;
             const raise = (cast === null || cast === void 0 ? void 0 : cast.source) === 'mob' && cast.sourceId === e.id ?
-                (cast.phase === 'warn' ? Math.sin(cast.progress * Math.PI) : -.3 * (1 - cast.progress)) : 0;
-            const face = Math.max(-.42, Math.min(.42, (b.x - e.x) * .44));
+                (cast.phase === 'warn' ? Math.sin(cast.progress * Math.PI) : -.3 * (1 - cast.progress)) :
+                e.strikeAt ? (0, air_raid_1.smooth)((attack + melee_1.windup) / .30) * (2.3 - 1.4 * (0, air_raid_1.smooth)((attack + .15) / .15)) * (1 - (0, air_raid_1.smooth)(attack / melee_1.recovery)) : 0;
+            const face = Math.max(-.42, Math.min(.42, e.facing * .44));
             const yaw = entry ? entry.yaw + (face - entry.yaw) * (0, air_raid_1.smooth)(follow / .36) : face;
             g.uniform4f(this.entryPose, yaw, (entry === null || entry === void 0 ? void 0 : entry.crouch) || 0, (entry === null || entry === void 0 ? void 0 : entry.climb) || 0, (entry === null || entry === void 0 ? void 0 : entry.leap) || 0);
             const turnIn = entry ? 1 + .18 * entry.climb : 1;
@@ -18073,6 +18310,8 @@ exports.Avenue = void 0;
 const squad_1 = require("js/squad");
 const city_1 = require("js/city");
 const pace_1 = require("js/pace");
+const levels_1 = require("js/levels");
+const melee_1 = require("js/melee");
 const size = { normal: 1.17, fast: 1.09, runner: 1.13, giant: 1.59, tank: 1.42, medic: 1.26, barrel: 1, block: 1 };
 const fast = (clip) => clip === 'Run' || clip === 'Pursuit';
 const mix = (a, b, k) => a + (b - a) * k;
@@ -18141,7 +18380,7 @@ class Avenue {
             // Populate only the missing lots of the next camera position. Keep
             // the 34 current draws + 3 upcoming pieces within the 42-entry LRU.
             const ahead = home ? A.layout(level, -first - 1, 9 - first, 0, { noSkyline: true }) :
-                A.layout(level, i + 10, i + 10, 0, { noSkyline: true });
+                A.layout(level, i - 2, i - 2, 0, { noSkyline: true });
             this.queue = ahead.filter((p) => !S.prefabs.has(p.key));
             this.roster = level.front.map((id) => entries[id]);
             this.runners = this.roster.filter(a => fast(a.clip));
@@ -18194,6 +18433,41 @@ class Avenue {
         this.active.set(a.id, { ...entry, x: a.x / squad_1.halfWidth, z: -a.z, y: a.y, x0: A.facadeX, floor, landed: false,
             heightAt: (_limit, at) => at === undefined ? a.y : at });
     }
+    // Rotate a whole bone subtree around its model-space hinge. The catalogue
+    // rig, skin and clips remain untouched. Update sockets as well as vertices.
+    pitch(pose, name, angle) {
+        const joint = pose.joints[name], mat = pose.world, bones = pose.asset.bones;
+        const y = mat[joint * 12 + 7], z = mat[joint * 12 + 11], c = Math.cos(angle), s = Math.sin(angle);
+        for (let j = joint; j < pose.count; j++) {
+            let parent = j;
+            while (parent > joint)
+                parent = bones[parent].parent;
+            if (parent !== joint)
+                continue;
+            const k = 12 * j;
+            for (let i = k + 4; i < k + 8; i++) {
+                const a = mat[i], b = mat[i + 4];
+                mat[i] = a * c - b * s;
+                mat[i + 4] = a * s + b * c;
+            }
+            mat[k + 7] += y - c * y + s * z;
+            mat[k + 11] += z - s * y - c * z;
+            this.kit.W.mul(pose.palette, k, mat, k, bones[j].inverse, 0);
+        }
+    }
+    swipe(a, e, t) {
+        const pose = a.pose;
+        const lift = ease((t + melee_1.windup) / .30), sweep = ease((t + .15) / .15);
+        const weight = lift * (1 - ease((t - .035) / (melee_1.recovery - .035)));
+        const pull = weight * (1 - sweep), strike = weight * sweep;
+        a.yaw = mix(a.yaw, Math.atan2((e.strikeX - e.x) * squad_1.halfWidth, e.z), weight);
+        pose.turn('Chest', -.45 * pull + .36 * strike);
+        this.pitch(pose, 'Spine', -.18 * pull + 1.03 * strike);
+        this.pitch(pose, 'Humerus.R', -2.16 * pull - 1.34 * strike);
+        this.pitch(pose, 'Radius.R', .28 * strike);
+        pose.turn('Humerus.R', -.33 * pull + .43 * strike);
+        this.pitch(pose, 'Humerus.L', .48 * pull - .20 * strike);
+    }
     walk(a, e, b) {
         var _a;
         const { pose, clip } = a, c = pose.asset.clips[clip];
@@ -18202,7 +18476,7 @@ class Avenue {
         const entry = e.entry, follow = e.walkTime;
         const age = entry ? Math.max(0, follow - .16) : follow;
         const phase = age * c.fps / c.frames * (e.swarm ? 1.34 : fast(clip) ? 1.25 : 1.46) + (entry ? 0 : e.id * .381966);
-        const face = this.kit.A.clamp((b.x - e.x) * .47, -.46, .46);
+        const face = this.kit.A.clamp(e.facing * .47, -.46, .46);
         a.x = e.x * squad_1.halfWidth;
         a.y = .034;
         a.z = -e.z;
@@ -18217,11 +18491,15 @@ class Avenue {
         }
         else
             pose.sample(clip, phase);
+        if (e.z < melee_1.meleeDistance + .65)
+            pose.transition('Idle', b.elapsed * .53 + e.id * .31, ease((melee_1.meleeDistance + .65 - e.z) / .50));
         if (e.flash > 0)
-            pose.transition('Hit', .06 + (1 - e.flash) * .31, Math.min(.5, e.flash * .72));
+            pose.transition('Hit', .06 + (1 - e.flash) * .31, Math.min(e.strikeAt ? .12 : .5, e.flash * .72));
         if (((_a = b.skill) === null || _a === void 0 ? void 0 : _a.source) === 'mob' && b.skill.sourceId === e.id && b.skill.phase === 'warn')
             pose.transition('Windup', b.skill.progress, Math.sin(Math.PI * b.skill.progress) * .75);
         pose.pose();
+        if (e.strikeAt)
+            this.swipe(a, e, b.elapsed - e.strikeAt);
     }
     add(a, opacity = 1) {
         if (a.y < .13)
@@ -18335,7 +18613,7 @@ class Avenue {
         this.stamp++;
         this.retire(b);
         for (const e of b.enemies) {
-            if (e.type === 'barrel' || e.type === 'block' || e.hp <= 0)
+            if (e.type === 'barrel' || e.type === 'block' || e.hp <= 0 || e.z > levels_1.horizonZ)
                 continue;
             const a = this.actors.get(e.id) || this.rig(e);
             a.stamp = this.stamp;
